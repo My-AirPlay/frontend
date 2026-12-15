@@ -1,5 +1,5 @@
 import React from 'react';
-import { MusicSquare, Headphone, Category, Musicnote, Chart, Setting2, TransactionMinus, DocumentText } from 'iconsax-react';
+import { MusicSquare, Headphone, Category, Musicnote, Chart, Setting2, TransactionMinus, DocumentText, Link21 } from 'iconsax-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -23,6 +23,11 @@ const Sidebar = ({ className, onLinkClick }: { className?: string; onLinkClick?:
 			href: '/artiste/catalog',
 			icon: MusicSquare,
 			label: 'Catalog'
+		},
+		{
+			href: '/artiste/smartlinks',
+			icon: Link21,
+			label: 'Smartlinks'
 		},
 		{
 			href: '/artiste/revenue',
