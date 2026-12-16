@@ -279,7 +279,18 @@ export default function SectionProfile() {
 											<FormLabel>Streaming profiles</FormLabel>
 											<p className="text-sm text-muted-foreground">We use these to put your releases on your existing artist pages instead of creating new ones. Required before you can upload.</p>
 											<FormControl>
-												<DspProfilesField value={field.value || []} onChange={next => field.onChange(next)} newOnDsps={form.watch('newOnDsps') || []} onNewOnDspsChange={next => form.setValue('newOnDsps', next, { shouldValidate: true, shouldDirty: true })} options={formattedData?.StreamingPlatform || []} isLoadingOptions={isLoadingOptions} disabled={!isEditing} />
+												<DspProfilesField
+													value={field.value || []}
+													onChange={next => field.onChange(next)}
+													newOnDsps={form.watch('newOnDsps') || []}
+													onNewOnDspsChange={(newOnDsps, dspProfiles) => {
+														form.setValue('dspProfiles', dspProfiles, { shouldDirty: true });
+														form.setValue('newOnDsps', newOnDsps, { shouldValidate: true, shouldDirty: true });
+													}}
+													options={formattedData?.StreamingPlatform || []}
+													isLoadingOptions={isLoadingOptions}
+													disabled={!isEditing}
+												/>
 											</FormControl>
 											{errors.dspProfiles?.message && <p className="text-sm text-destructive">{errors.dspProfiles.message}</p>}
 										</FormItem>

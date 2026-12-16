@@ -72,9 +72,10 @@ const OnboardingSocialMedia = ({ email, setCurrentStep }: OnboardingSocialMedial
 		return [
 			{
 				id: 'instagram',
-				label: 'Instagram',
+				label: 'Instagram (required)',
 				props: {
-					placeholder: 'Social Link'
+					placeholder: 'Instagram username or link',
+					required: true
 				}
 			},
 
@@ -114,7 +115,7 @@ const OnboardingSocialMedia = ({ email, setCurrentStep }: OnboardingSocialMedial
 				<div className="flex flex-col gap-2 w-full mb-8">
 					<h3 className="text-sm font-medium">Streaming profiles</h3>
 					<p className="text-sm text-muted-foreground">Add the link to your Spotify and Apple Music artist pages so your releases go there instead of to a new page. If you&apos;re not on one yet, tick the box and we&apos;ll create the page.</p>
-					<DspProfilesField value={formik.values.dspProfiles} onChange={next => formik.setFieldValue('dspProfiles', next)} newOnDsps={formik.values.newOnDsps} onNewOnDspsChange={next => formik.setFieldValue('newOnDsps', next)} options={formattedData?.StreamingPlatform || []} isLoadingOptions={isLoadingOptions} />
+					<DspProfilesField value={formik.values.dspProfiles} onChange={next => formik.setFieldValue('dspProfiles', next)} newOnDsps={formik.values.newOnDsps} onNewOnDspsChange={(newOnDsps, dspProfiles) => formik.setValues({ ...formik.values, newOnDsps, dspProfiles })} options={formattedData?.StreamingPlatform || []} isLoadingOptions={isLoadingOptions} />
 					{typeof formik.errors.dspProfiles === 'string' && <p className="text-sm text-destructive">{formik.errors.dspProfiles}</p>}
 				</div>
 

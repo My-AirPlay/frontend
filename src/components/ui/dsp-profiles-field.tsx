@@ -18,7 +18,12 @@ interface DspProfilesFieldProps {
 	onChange: (next: DspProfile[]) => void;
 	/** Required platforms the artist says they aren't on yet. */
 	newOnDsps: string[];
-	onNewOnDspsChange: (next: string[]) => void;
+	/**
+	 * Ticking "I'm not on it yet" also clears that platform's link, so both lists change
+	 * at once. Apply them in one update: two separate updates (e.g. two Formik
+	 * setFieldValue calls) validate against stale values and leave the form invalid.
+	 */
+	onNewOnDspsChange: (nextNewOnDsps: string[], nextProfiles: DspProfile[]) => void;
 	options: { label: string; value: string }[];
 	isLoadingOptions?: boolean;
 	disabled?: boolean;
@@ -46,8 +51,8 @@ const DspProfilesField = ({ value, onChange, newOnDsps, onNewOnDspsChange, optio
 		onChange(url ? [...others, { dsp, url }] : others);
 	};
 	const setDeclaredNew = (dsp: string, isNew: boolean) => {
-		onNewOnDspsChange(isNew ? Array.from(new Set([...declared, dsp])) : declared.filter(d => d !== dsp));
-		if (isNew) onChange(rows.filter(row => row.dsp !== dsp));
+		const nextDeclared = isNew ? Array.from(new Set([...declared, dsp])) : declared.filter(d => d !== dsp);
+		onNewOnDspsChange(nextDeclared, isNew ? rows.filter(row => row.dsp !== dsp) : rows);
 	};
 
 	// Optional platforms: everything else, edited by position in the full list.
