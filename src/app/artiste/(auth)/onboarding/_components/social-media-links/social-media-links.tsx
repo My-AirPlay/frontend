@@ -72,9 +72,10 @@ const OnboardingSocialMedia = ({ email, setCurrentStep }: OnboardingSocialMedial
 		return [
 			{
 				id: 'instagram',
-				label: 'Instagram',
+				label: 'Instagram (required)',
 				props: {
-					placeholder: 'Social Link'
+					placeholder: 'Instagram username or link',
+					required: true
 				}
 			},
 
