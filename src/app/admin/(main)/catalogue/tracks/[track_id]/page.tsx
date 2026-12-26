@@ -16,6 +16,7 @@ import { toast } from 'sonner';
 import APIAxios from '@/utils/axios';
 import { useDeleteMedia } from '../../api/deleteMedia';
 import ReleaseReviewPanel from '../../misc/components/ReleaseReviewPanel';
+import ReleaseChanges from '../../../review/misc/ReleaseChanges';
 import Link from 'next/link';
 
 // Helper function for delay - REMOVED
@@ -148,6 +149,9 @@ const TrackDetails: React.FC = () => {
 					<TabsTrigger value="others" className="data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:shadow-none rounded-none border-b-2 border-transparent px-4">
 						Others
 					</TabsTrigger>
+					<TabsTrigger value="changes" className="data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:shadow-none rounded-none border-b-2 border-transparent px-4">
+						Changes
+					</TabsTrigger>
 				</TabsList>
 
 				<TabsContent value="overview" className="mt-0">
@@ -226,15 +230,21 @@ const TrackDetails: React.FC = () => {
 									//
 								}}
 							/>
-							<Input label="Universal product code(UPC) and ISRC(international standard recording code)" value={contract?.universalProductCode} />
+							{/* The UPC identifies the release, so an album track takes its album's. */}
+							<Input label="UPC (Universal Product Code)" value={contract?.parentAlbum?.universalProductCode || contract?.universalProductCode || ''} readOnly />
+							<Input label="ISRC (International Standard Recording Code)" value={contract?.isrcCode || ''} readOnly />
 							<Input label="Release Version" value={contract?.releaseVersion} />
 							<Input label="Copyright" value={contract?.copyright} />
-
-							<Input label="Copyright" value="26 February 2025" />
+							<Input label="Original Release Date" value={contract?.originalReleaseDate ? moment(contract.originalReleaseDate).format('DD MMM, YYYY') : ''} readOnly />
 						</div>
 
 						<Textarea label="Lyrics (Paste in lyrics box)" value={contract?.lyrics} className="min-h-[300px]" />
 					</div>
+				</TabsContent>
+
+				<TabsContent value="changes" className="mt-0">
+					{/* Edits to an album track are recorded against the album, which is what gets reviewed. */}
+					{contract && <ReleaseChanges releaseId={contract.parentAlbum?._id ?? contract._id} />}
 				</TabsContent>
 			</Tabs>
 		</div> // Closing div for the main return

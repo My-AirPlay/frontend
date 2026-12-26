@@ -21,6 +21,8 @@ export interface ReviewQueueItem {
 	reviewStatus: string;
 	rejectionReasons: string[];
 	reviewedAt?: string | null;
+	/** Artist edits since the last approve/reject (or since submission, if never reviewed). */
+	editsSinceReview: number;
 }
 
 export interface ReviewQueuePage {
@@ -129,4 +131,40 @@ export const useMediaPreviews = (trackIds: string[]) =>
 			gcTime: PREVIEW_STALE_MS,
 			retry: false
 		}))
+	});
+
+export interface ReleaseFieldChange {
+	field: string;
+	label: string;
+	from: unknown;
+	to: unknown;
+	isFile: boolean;
+	/** Signed links to open the old/new file, for cover art and audio. */
+	fromUrl: string | null;
+	toUrl: string | null;
+}
+
+export interface ReleaseChangeEntry {
+	id: string;
+	createdAt: string;
+	/** Set when the artist edited one track of an album. */
+	trackId: string | null;
+	trackTitle: string | null;
+	reviewStatusBefore: string | null;
+	/** Made after the last review decision, so the next reviewer should check it. */
+	sinceReview: boolean;
+	changes: ReleaseFieldChange[];
+}
+
+export interface ReleaseChanges {
+	lastReviewedAt: string | null;
+	entries: ReleaseChangeEntry[];
+}
+
+/** What the artist changed after submitting the release. */
+export const useReleaseChanges = (releaseId?: string | null) =>
+	useQuery({
+		queryKey: ['release-changes', releaseId],
+		queryFn: async () => (await APIAxios.get<ReleaseChanges>(`/admin/releases/${releaseId}/changes`)).data,
+		enabled: !!releaseId
 	});

@@ -9,6 +9,7 @@ import { LoadingBox } from '@/components/ui/LoadingBox';
 import ReleaseReviewPanel from '../../catalogue/misc/components/ReleaseReviewPanel';
 import { useReviewRelease } from '../api/reviewQueue';
 import MediaPlayer from './MediaPlayer';
+import ReleaseChanges from './ReleaseChanges';
 
 interface ReviewDetailProps {
 	id: string;
@@ -105,6 +106,9 @@ const ReviewDetail: React.FC<ReviewDetailProps> = ({ id, onBack, onReviewed }) =
 			) : (
 				<ReleaseReviewPanel releaseId={release.id} artistId={release.artistId} reviewStatus={release.reviewStatus} rejectionReasons={release.rejectionReasons} onReviewed={onReviewed} />
 			)}
+
+			{/* Album track edits are filed under the album, so a track opened alone has none. */}
+			{!release.parentAlbum && <ReleaseChanges releaseId={release.id} hideWhenEmpty />}
 
 			<section className="space-y-2">
 				<h3 className="text-sm font-medium">{release.fileType === 'video' ? 'Watch' : 'Listen'}</h3>
