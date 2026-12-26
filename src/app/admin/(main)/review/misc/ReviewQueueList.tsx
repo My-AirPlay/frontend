@@ -2,7 +2,7 @@
 
 import React from 'react';
 import moment from 'moment';
-import { Disc3, Music2, Search, Video } from 'lucide-react';
+import { Disc3, Music2, PencilLine, Search, Video } from 'lucide-react';
 import { Badge, Button, Input } from '@/components/ui';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
@@ -96,7 +96,14 @@ const ReviewQueueList: React.FC<ReviewQueueListProps> = ({ status, kind, search,
 										<div className="size-12 shrink-0 rounded bg-secondary" />
 									)}
 									<div className="min-w-0 flex-1">
-										<p className="text-sm font-medium truncate">{item.title || 'Untitled'}</p>
+										<p className="text-sm font-medium truncate flex items-center gap-1.5">
+											<span className="truncate">{item.title || 'Untitled'}</span>
+											{item.editsSinceReview > 0 && (
+												<span className="shrink-0 inline-flex items-center gap-0.5 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400" title={`The artist has made ${item.editsSinceReview} edit${item.editsSinceReview === 1 ? '' : 's'} since this was last reviewed`}>
+													<PencilLine size={10} /> Edited
+												</span>
+											)}
+										</p>
 										<p className="text-xs text-muted-foreground truncate">{item.artistName}</p>
 										<p className="text-xs text-muted-foreground flex items-center gap-1">
 											<KindIcon item={item} />
